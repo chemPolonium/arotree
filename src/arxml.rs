@@ -766,6 +766,53 @@ mod tests {
     }
 
     #[test]
+    fn matlab_component_keeps_comspec_hierarchy() {
+        let result = load_paths(&[fixture("matlab/EngineControl_component.arxml")]).unwrap();
+        let model = result.model;
+        let port = model
+            .find_by_path("/Components/EngineControl/EngineStatus")
+            .unwrap();
+
+        let port_children = model.logical_children(port);
+        assert!(
+            port_children
+                .iter()
+                .any(|id| model.nodes[*id].tag == "PROVIDED-COM-SPECS")
+        );
+        assert!(
+            !port_children
+                .iter()
+                .any(|id| model.nodes[*id].tag == "NONQUEUED-SENDER-COM-SPEC")
+        );
+
+        let provided = port_children
+            .iter()
+            .copied()
+            .find(|id| model.nodes[*id].tag == "PROVIDED-COM-SPECS")
+            .unwrap();
+        let com_specs = model.logical_children(provided);
+        assert!(
+            com_specs
+                .iter()
+                .filter(|id| model.nodes[**id].tag == "NONQUEUED-SENDER-COM-SPEC")
+                .count()
+                >= 2
+        );
+
+        let com_spec = com_specs
+            .iter()
+            .copied()
+            .find(|id| model.nodes[*id].tag == "NONQUEUED-SENDER-COM-SPEC")
+            .unwrap();
+        assert!(
+            model
+                .logical_children(com_spec)
+                .iter()
+                .any(|id| model.nodes[*id].tag == "DATA-ELEMENT-REF")
+        );
+    }
+
+    #[test]
     fn handles_utf16_input() {
         let xml = "<?xml version=\"1.0\" encoding=\"UTF-16\"?><AUTOSAR><AR-PACKAGES><AR-PACKAGE><SHORT-NAME>X</SHORT-NAME></AR-PACKAGE></AR-PACKAGES></AUTOSAR>";
         let mut bytes = vec![0xFF, 0xFE];
