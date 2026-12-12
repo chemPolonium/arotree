@@ -111,6 +111,7 @@ tests/data/arxml/
 ├── autosar/      # 官方 AUTOSAR Modeling Show Cases / Workflow Example
 ├── bases/        # BASE / REFERENCE-BASES 相对引用测试样例
 ├── cantools/     # cantools 测试用 ARXML（MIT）
+├── comspec/      # SWC 端口 ComSpec 层级测试样例
 ├── demo/         # 本项目自带的门控示例，包含跨文件引用
 └── telehan/      # AUTOSAR 3 风格示例（MIT）
 ```

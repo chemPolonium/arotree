@@ -32,6 +32,12 @@ exercises relative references such as
 `<COMPU-METHOD-REF BASE="CompuMethods">A1</COMPU-METHOD-REF>` together with the
 enclosing package's `REFERENCE-BASES`.
 
+## `comspec/`
+
+`ComSpec.arxml` is an original fixture for SWC port com-spec containers. It
+keeps `PROVIDED-COM-SPECS` and `NONQUEUED-SENDER-COM-SPEC` as nested nodes in
+the logical view instead of flattening their properties into the port.
+
 ## `cantools/`
 
 Taken from the [cantools](https://github.com/cantools/cantools) test suite,

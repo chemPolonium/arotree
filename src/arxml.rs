@@ -65,14 +65,32 @@ impl Node {
         self.ref_path.is_some()
     }
 
-    /// A container that does not represent an identifiable object and has no
-    /// value of its own.  The logical ARXML view flattens these wrappers so
-    /// that `AR-PACKAGES`, `ELEMENTS`, `PORTS`, ... do not add visual noise.
+    /// A collection wrapper that the logical ARXML view can flatten.
+    ///
+    /// Only a small whitelist of structural collection tags is flattened.  It
+    /// is tempting to flatten every unnamed container, but property containers
+    /// such as `PROVIDED-COM-SPECS` and `NONQUEUED-SENDER-COM-SPEC` are not
+    /// interchangeable with their children: doing so makes every com-spec
+    /// property appear directly under an SWC port.
     pub fn is_transparent(&self) -> bool {
         self.short_name.is_none()
             && self.text.is_empty()
             && !self.children.is_empty()
             && self.ref_path.is_none()
+            && matches!(
+                self.tag.as_str(),
+                "AR-PACKAGES"
+                    | "ELEMENTS"
+                    | "PORTS"
+                    | "INTERNAL-BEHAVIORS"
+                    | "EVENTS"
+                    | "RUNNABLES"
+                    | "OPERATIONS"
+                    | "ARGUMENTS"
+                    | "DATA-WRITE-ACCESSS"
+                    | "DATA-READ-ACCESSS"
+                    | "SUB-CONTAINERS"
+            )
     }
 }
 
@@ -690,6 +708,61 @@ mod tests {
             Some("/Bases/Units/MtrPerSecSqd")
         );
         assert!(!model.targets(id).is_empty());
+    }
+
+    #[test]
+    fn comspec_containers_keep_their_hierarchy() {
+        let result = load_paths(&[fixture("comspec")]).unwrap();
+        let model = result.model;
+        let port = model.find_by_path("/ComSpecDemo/Sensor/Out").unwrap();
+
+        let port_children = model.logical_children(port);
+        assert!(
+            port_children
+                .iter()
+                .any(|id| model.nodes[*id].tag == "PROVIDED-COM-SPECS")
+        );
+        assert!(
+            !port_children
+                .iter()
+                .any(|id| model.nodes[*id].tag == "NONQUEUED-SENDER-COM-SPEC")
+        );
+
+        let provided = port_children
+            .iter()
+            .copied()
+            .find(|id| model.nodes[*id].tag == "PROVIDED-COM-SPECS")
+            .unwrap();
+        let com_specs = model.logical_children(provided);
+        assert_eq!(
+            com_specs
+                .iter()
+                .filter(|id| model.nodes[**id].tag == "NONQUEUED-SENDER-COM-SPEC")
+                .count(),
+            2
+        );
+        assert!(
+            !com_specs
+                .iter()
+                .any(|id| model.nodes[*id].tag == "DATA-ELEMENT-REF")
+        );
+
+        let com_spec = com_specs
+            .iter()
+            .copied()
+            .find(|id| model.nodes[*id].tag == "NONQUEUED-SENDER-COM-SPEC")
+            .unwrap();
+        let properties = model.logical_children(com_spec);
+        assert!(
+            properties
+                .iter()
+                .any(|id| model.nodes[*id].tag == "DATA-ELEMENT-REF")
+        );
+        assert!(
+            properties
+                .iter()
+                .any(|id| model.nodes[*id].tag == "INIT-VALUE")
+        );
     }
 
     #[test]
