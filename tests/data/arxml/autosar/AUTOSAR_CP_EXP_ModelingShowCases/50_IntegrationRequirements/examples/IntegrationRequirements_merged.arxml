@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns="http://autosar.org/schema/r4.0" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <ADMIN-DATA>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">English</L-10>
+    </USED-LANGUAGES>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>OEM</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Documentation</SHORT-NAME>
+          <ELEMENTS>
+            <DOCUMENTATION>
+              <SHORT-NAME>IntegrationRequirements</SHORT-NAME>
+              <LONG-NAME>
+                <L-4 L="EN">Integration Requirements AUTOSAR R25-11</L-4>
+              </LONG-NAME>
+              <DOCUMENTATION-CONTENT>
+                <CHAPTER>
+                  <SHORT-NAME>CanIf</SHORT-NAME>
+                  <LONG-NAME>
+                    <L-4 L="EN">CanIf</L-4>
+                  </LONG-NAME>
+                  <CHAPTER>
+                    <SHORT-NAME>CanIfPrivateCfg</SHORT-NAME>
+                    <LONG-NAME>
+                      <L-4 L="EN">CanIfPrivateCfg</L-4>
+                    </LONG-NAME>
+                    <STRUCTURED-REQ>
+                      <SHORT-NAME>CanIfPrivateDataLengthCheck</SHORT-NAME>
+                      <LONG-NAME>
+                        <L-4 L="EN">CanIfPrivateDataLengthCheck</L-4>
+                      </LONG-NAME>
+                      <CATEGORY>REQUIREMENT_ITEM</CATEGORY>
+                      <DATE>2025-02-20</DATE>
+                      <ISSUED-BY>OEM</ISSUED-BY>
+                      <TYPE>valid</TYPE>
+                      <IMPORTANCE>mandatory</IMPORTANCE>
+                      <DESCRIPTION>
+                        <LIST>
+                          <ITEM SI="Description">
+                            <P>
+                              <L-1 L="EN">Selects whether Data Length Check is supported. True: Enabled False: Disabled</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="DefinitionReference">
+                            <P>
+                              <L-1 L="EN"><XREF S=""> <REFERRABLE-REF DEST="ECUC-BOOLEAN-PARAM-DEF">/AUTOSAR/EcucDefs/CanIf/CanIfPrivateCfg/CanIfPrivateDataLengthCheck</REFERRABLE-REF> </XREF></L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="SetValue">
+                            <P>
+                              <L-1 L="EN">FALSE</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="SupportedValue">
+                            <P>
+                              <L-1 L="EN">TRUE</L-1>
+                            </P>
+                            <P>
+                              <L-1 L="EN">FALSE</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="ARVersion">
+                            <P>
+                              <L-1 L="EN">R25-11</L-1>
+                            </P>
+                          </ITEM>
+                        </LIST>
+                      </DESCRIPTION>
+                      <RATIONALE>
+                        <P>
+                          <L-1 L="EN">OEM decision: DLC check shall always be disabled.</L-1>
+                        </P>
+                      </RATIONALE>
+                      <USE-CASE>
+                        <P>
+                          <L-1 L="EN">IntegrationRequirement</L-1>
+                        </P>
+                      </USE-CASE>
+                    </STRUCTURED-REQ>
+                  </CHAPTER>
+                  <CHAPTER>
+                    <SHORT-NAME>CanIfPublicCfg</SHORT-NAME>
+                    <LONG-NAME>
+                      <L-4 L="EN">CanIfPublicCfg</L-4>
+                    </LONG-NAME>
+                    <STRUCTURED-REQ>
+                      <SHORT-NAME>CanIfDevErrorDetect</SHORT-NAME>
+                      <LONG-NAME>
+                        <L-4 L="EN">CanIfDevErrorDetect</L-4>
+                      </LONG-NAME>
+                      <CATEGORY>REQUIREMENT_ITEM</CATEGORY>
+                      <DATE>2025-02-20</DATE>
+                      <ISSUED-BY>OEM</ISSUED-BY>
+                      <TYPE>valid</TYPE>
+                      <IMPORTANCE>mandatory</IMPORTANCE>
+                      <DESCRIPTION>
+                        <LIST>
+                          <ITEM SI="Description">
+                            <P>
+                              <L-1 L="EN">Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="DefinitionReference">
+                            <P>
+                              <L-1 L="EN"><XREF> <REFERRABLE-REF DEST="ECUC-BOOLEAN-PARAM-DEF">/AUTOSAR/EcucDefs/CanIf/CanIfPublicCfg/CanIfDevErrorDetect</REFERRABLE-REF> </XREF></L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="SetValue">
+                            <P>
+                              <L-1 L="EN">FALSE</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="SupportedValue">
+                            <P>
+                              <L-1 L="EN">TRUE</L-1>
+                            </P>
+                            <P>
+                              <L-1 L="EN">FALSE</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="ARVersion">
+                            <P>
+                              <L-1 L="EN">4.4.0</L-1>
+                            </P>
+                            <P>
+                              <L-1 L="EN">R25-11</L-1>
+                            </P>
+                          </ITEM>
+                        </LIST>
+                      </DESCRIPTION>
+                      <RATIONALE>
+                        <P>
+                          <L-1 L="EN">The feature development error detection shall be disabled for production code else it has to be ensured that there will be no side effects from this code.</L-1>
+                        </P>
+                      </RATIONALE>
+                      <USE-CASE>
+                        <P>
+                          <L-1 L="EN">IntegrationRequirement</L-1>
+                        </P>
+                      </USE-CASE>
+                    </STRUCTURED-REQ>
+                  </CHAPTER>
+                  <CHAPTER>
+                    <SHORT-NAME>CanIfRxPduCfg</SHORT-NAME>
+                    <LONG-NAME>
+                      <L-4 L="EN">CanIfRxPduCfg</L-4>
+                    </LONG-NAME>
+                    <STRUCTURED-REQ>
+                      <SHORT-NAME>CanIfRxPduDataLengthCheck</SHORT-NAME>
+                      <LONG-NAME>
+                        <L-4 L="EN">CanIfRxPduDataLengthCheck</L-4>
+                      </LONG-NAME>
+                      <CATEGORY>REQUIREMENT_ITEM</CATEGORY>
+                      <DATE>2025-02-20</DATE>
+                      <ISSUED-BY>OEM</ISSUED-BY>
+                      <TYPE>valid</TYPE>
+                      <IMPORTANCE>mandatory</IMPORTANCE>
+                      <DESCRIPTION>
+                        <LIST>
+                          <ITEM SI="Description">
+                            <P>
+                              <L-1 L="EN">This parameter switches the message specific data length check. True: Data length check will be executed during the reception of this PDU. False: No data length check will be executed during the reception of this PDU.</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="DefinitionReference">
+                            <P>
+                              <L-1 L="EN"><XREF S=""> <REFERRABLE-REF DEST="ECUC-BOOLEAN-PARAM-DEF">/AUTOSAR/EcucDefs/CanIf/CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduDataLengthCheck</REFERRABLE-REF> </XREF></L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="SetValue">
+                            <P>
+                              <L-1 L="EN">FALSE</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="SupportedValue">
+                            <P>
+                              <L-1 L="EN">TRUE</L-1>
+                            </P>
+                            <P>
+                              <L-1 L="EN">FALSE</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="ARVersion">
+                            <P>
+                              <L-1 L="EN">R25-11</L-1>
+                            </P>
+                          </ITEM>
+                        </LIST>
+                      </DESCRIPTION>
+                      <RATIONALE>
+                        <P>
+                          <L-1 L="EN">OEM decision: DLC check shall always be disabled.</L-1>
+                        </P>
+                      </RATIONALE>
+                      <USE-CASE>
+                        <P>
+                          <L-1 L="EN">IntegrationRequirement</L-1>
+                        </P>
+                      </USE-CASE>
+                    </STRUCTURED-REQ>
+                  </CHAPTER>
+                </CHAPTER>
+              </DOCUMENTATION-CONTENT>
+            </DOCUMENTATION>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

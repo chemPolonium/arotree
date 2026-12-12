@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns="http://autosar.org/schema/r4.0" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <ADMIN-DATA>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">English</L-10>
+    </USED-LANGUAGES>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>OEM</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Documentation</SHORT-NAME>
+          <ELEMENTS>
+            <DOCUMENTATION>
+              <SHORT-NAME>IntegrationRequirements</SHORT-NAME>
+              <LONG-NAME>
+                <L-4 L="EN">Integration Requirements AUTOSAR R25-11</L-4>
+              </LONG-NAME>
+              <DOCUMENTATION-CONTENT>
+                <CHAPTER>
+                  <SHORT-NAME>Persistency</SHORT-NAME>
+                  <LONG-NAME>
+                    <L-4 L="EN">Persistency</L-4>
+                  </LONG-NAME>
+                  <CHAPTER>
+                    <SHORT-NAME>PersistencyGeneral</SHORT-NAME>
+                    <LONG-NAME>
+                      <L-4 L="EN">PersistencyGeneral</L-4>
+                    </LONG-NAME>
+                    <STRUCTURED-REQ>
+                      <SHORT-NAME>PersistencyCentralStorageUri</SHORT-NAME>
+                      <LONG-NAME>
+                        <L-4 L="EN">PersistencyCentralStorageUri</L-4>
+                      </LONG-NAME>
+                      <CATEGORY>REQUIREMENT_ITEM</CATEGORY>
+                      <DATE>2025-02-20</DATE>
+                      <ISSUED-BY>OEM</ISSUED-BY>
+                      <TYPE>valid</TYPE>
+                      <IMPORTANCE>suggested</IMPORTANCE>
+                      <DESCRIPTION>
+                        <LIST>
+                          <ITEM SI="Description">
+                            <P>
+                              <L-1 L="EN">Defines the location of the central storage of this Persistency instance as a URI.</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="DefinitionReference">
+                            <P>
+                              <L-1 L="EN"><XREF> <REFERRABLE-REF DEST="APMC-STRING-PARAM-DEF">/FunctionalClusterDefinitions/Persistency/PersistencyGeneral/PersistencyCentralStorageUri</REFERRABLE-REF> </XREF></L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="SetValue">
+                            <P>
+                              <L-1 L="EN">somePath</L-1>
+                            </P>
+                          </ITEM>
+                          <ITEM SI="ARVersion">
+                            <P>
+                              <L-1 L="EN">R25-11</L-1>
+                            </P>
+                          </ITEM>
+                        </LIST>
+                      </DESCRIPTION>
+                      <RATIONALE>
+                        <P>
+                          <L-1 L="EN">OEM defines the central storage location explicitly for all projects.</L-1>
+                        </P>
+                      </RATIONALE>
+                      <USE-CASE>
+                        <P>
+                          <L-1 L="EN">IntegrationRequirement</L-1>
+                        </P>
+                      </USE-CASE>
+                    </STRUCTURED-REQ>
+                  </CHAPTER>
+                </CHAPTER>
+              </DOCUMENTATION-CONTENT>
+            </DOCUMENTATION>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>FunctionalClusterDefinitions</SHORT-NAME>
+      <ELEMENTS>
+        <!-- Functional Cluster Definition: Persistency -->
+        <APMC-FUNCTIONAL-CLUSTER-DEF>
+          <SHORT-NAME>Persistency</SHORT-NAME>
+          <DESC>
+            <L-2 L="EN">This functional cluster definition represents the configuration of an instance of Persistency on the AUTOSAR Adaptive Platform.</L-2>
+            <L-2 L="EN">Tags: atp.Status=draft</L-2>
+          </DESC>
+          <ADMIN-DATA>
+            <DOC-REVISIONS>
+              <DOC-REVISION>
+                <REVISION-LABEL>4.11.0</REVISION-LABEL>
+                <ISSUED-BY>AUTOSAR</ISSUED-BY>
+              </DOC-REVISION>
+            </DOC-REVISIONS>
+          </ADMIN-DATA>
+          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+          <UPPER-MULTIPLICITY-IS-INFINITE>true</UPPER-MULTIPLICITY-IS-INFINITE>
+          <CONTAINERS>
+            <!-- Container Definition: PersistencyGeneral -->
+            <APMC-PARAM-CONF-CONTAINER-DEF>
+              <SHORT-NAME>PersistencyGeneral</SHORT-NAME>
+              <DESC>
+                <L-2 L="EN">This container provides configuration elements that apply to the entire Persistency instance.</L-2>
+                <L-2 L="EN">Tags: atp.Status=draft</L-2>
+              </DESC>
+              <ORIGIN>AUTOSAR</ORIGIN>
+              <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+              <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+              <ELEMENTS>
+                <!-- PARAMETER DEFINITION: PersistencyCentralStorageUri -->
+                <APMC-STRING-PARAM-DEF>
+                  <SHORT-NAME>PersistencyCentralStorageUri</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">This parameter defines the location of the central storage of this Persistency instance as a URI.</L-2>
+                    <L-2 L="EN">Tags: atp.Status=draft</L-2>
+                  </DESC>
+                  <ORIGIN>AUTOSAR</ORIGIN>
+                  <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                  <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                </APMC-STRING-PARAM-DEF>
+              </ELEMENTS>
+            </APMC-PARAM-CONF-CONTAINER-DEF>
+          </CONTAINERS>
+        </APMC-FUNCTIONAL-CLUSTER-DEF>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

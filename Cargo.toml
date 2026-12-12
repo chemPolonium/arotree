@@ -1,0 +1,23 @@
+[package]
+name = "arotree"
+version = "0.1.0"
+edition = "2024"
+description = "A TUI tree viewer for AUTOSAR ARXML files"
+license = "MIT"
+readme = "README.md"
+categories = ["command-line-utilities", "development-tools"]
+keywords = ["autosar", "arxml", "tui", "tree", "viewer"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+ratatui = "0.29"
+roxmltree = "0.20"
+unicode-width = "0.2"
+walkdir = "2"
+
+[profile.release]
+lto = true
+strip = true
+incremental = false
