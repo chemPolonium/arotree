@@ -1,14 +1,11 @@
 # ARXML sample data
 
 These files are AUTOSAR XML samples used by `arotree`'s tests and as demo
-input. They live under `tests/data` following the usual Rust/Cargo layout for
-test fixtures (and to keep the repository root tidy).
-
-The former `autosar-sample/` directory was renamed/moved here.
+input. They live under `tests/data`, the usual location for Rust test fixtures.
 
 ## `autosar/`
 
-The official AUTOSAR sample material that used to live in `autosar-sample/`:
+Official AUTOSAR sample material:
 
 - `AUTOSAR_CP_EXP_ModelingShowCases/` — Modeling Show Cases examples (R25-11)
 - `AUTOSAR_WorkflowExample/` — the AUTOSAR workflow example (R25-11)

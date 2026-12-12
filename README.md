@@ -102,9 +102,9 @@ Options:
 >
 > 鼠标操作：点击行首的 `▸` / `▾` 展开/折叠该节点，点击行的其它位置选中节点，滚轮滚动视口。
 
-## 示例数据与目录调整
+## 示例数据
 
-原来的 `autosar-sample/` 已按 Rust 项目惯例移动到：
+示例数据位于 `tests/data/arxml/`：
 
 ```text
 tests/data/arxml/
